@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- No external backend: all app data (requests, surveyors, active role) lives in the client store `src/lib/ukurlahan/store.tsx`, persisted to localStorage. Why: the owner requires a backend-free demo where client submissions appear in the admin dashboard and survive refresh.
+- Domain types, seed data and the cost formula live in `src/lib/ukurlahan/data.ts`; routes read and write only through `useStore()`. Why: one source of truth keeps Client and Admin views in sync.
+- Routing uses TanStack Router file routes (the brief said React Router; the stack is fixed).
